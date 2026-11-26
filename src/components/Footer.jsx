@@ -8,7 +8,7 @@ import {
   Instagram,
   Sparkles
 } from 'lucide-react';
-import { firmInfo } from '../data/firmData';
+import { firmInfo, firmLeadership } from '../data/firmData';
 
 export default function Footer({ onOpenConsultation }) {
   const scrollToTop = () => {
@@ -67,6 +67,17 @@ export default function Footer({ onOpenConsultation }) {
               <Sparkles className="w-3.5 h-3.5 text-gold-400" />
               <span>{firmInfo.motto}</span>
             </div>
+
+            <div className="pt-3 border-t border-navy-900 space-y-1.5">
+              <span className="text-[10px] font-bold text-gold-400 uppercase tracking-widest block">
+                Firm Owners & Partners
+              </span>
+              <div className="text-slate-300 text-xs space-y-1">
+                <div>Shivraj Abuj: <span className="font-mono text-gold-300 font-semibold">+91 92846 93272</span></div>
+                <div>Shrikant Mande: <span className="font-mono text-gold-300 font-semibold">+91 96234 02074</span></div>
+                <div>Sandeep Korde: <span className="font-mono text-gold-300 font-semibold">+91 751-7217836</span></div>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links (2 cols) */}
@@ -119,21 +130,22 @@ export default function Footer({ onOpenConsultation }) {
             <h4 className="text-white font-bold text-sm tracking-wider uppercase">Direct Contact</h4>
             
             <div className="space-y-2.5">
-              <a 
-                href={`tel:${firmInfo.phone.replace(/\s+/g, '')}`} 
-                className="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition-colors"
-              >
-                <Phone className="w-4 h-4 text-gold-400 flex-shrink-0" />
-                <span className="font-mono font-medium">{firmInfo.phone}</span>
-              </a>
-
-              <a 
-                href={`tel:${firmInfo.altPhone.replace(/\s+/g, '')}`} 
-                className="flex items-center gap-2.5 text-slate-300 hover:text-gold-400 transition-colors"
-              >
-                <Phone className="w-4 h-4 text-gold-400 flex-shrink-0" />
-                <span className="font-mono font-medium">{firmInfo.altPhone}</span>
-              </a>
+              <div className="space-y-1.5 pb-2 border-b border-navy-900">
+                <span className="text-[10px] font-bold text-gold-400 uppercase tracking-widest block mb-1">
+                  Partners Direct Lines
+                </span>
+                {firmLeadership.map((partner, i) => (
+                  <a 
+                    key={i}
+                    href={`tel:${partner.cleanPhone}`}
+                    className="flex items-center justify-between text-slate-300 hover:text-gold-400 transition-colors py-0.5"
+                    title={`Call ${partner.name}`}
+                  >
+                    <span className="text-xs">{partner.name}:</span>
+                    <span className="font-mono text-xs font-semibold text-gold-300">{partner.phone}</span>
+                  </a>
+                ))}
+              </div>
 
               <a 
                 href={`mailto:${firmInfo.email}`} 
@@ -174,7 +186,7 @@ export default function Footer({ onOpenConsultation }) {
         {/* Bottom Bar */}
         <div className="mt-14 pt-6 border-t border-navy-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[11px] text-slate-400">
-            © {new Date().getFullYear()} {firmInfo.name} {firmInfo.titleSuffix}. All Rights Reserved. {firmInfo.address.city}, {firmInfo.address.state}.
+            © {new Date().getFullYear()} {firmInfo.name} {firmInfo.titleSuffix} • Partners: Shivraj Abuj, Shrikant Mande, Sandeep Korde. All Rights Reserved.
           </p>
 
           <div className="flex items-center gap-4">

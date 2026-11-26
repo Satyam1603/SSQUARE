@@ -164,9 +164,10 @@ ${firmInfo.name} ${firmInfo.titleSuffix}
 ${firmInfo.address.line1}, ${firmInfo.address.line2},
 ${firmInfo.address.city}, ${firmInfo.address.state} - ${firmInfo.address.pincode}
 
-📞 **Direct Phone Lines**:
-• Primary: **${firmInfo.phone}**
-• Alternate: **${firmInfo.altPhone}**
+📞 **Partners Direct Contact Lines**:
+• Shivraj Abuj: **+91 92846 93272**
+• Shrikant Mande: **+91 96234 02074**
+• Sandeep Korde: **+91 751-7217836**
 
 ✉️ **Official Email**:
 • ${firmInfo.email}
@@ -300,7 +301,7 @@ export default function FinanceChatbot({ onOpenConsultation, onSelectService }) 
 
     // Generic Financial Q&A Fallback
     return {
-      text: `That is an excellent finance query!\n\nUnder statutory ICAI and Income Tax Department standards, this requires reviewing your transaction nature, entity type (individual, partnership, or company), and applicable tax year.\n\nOur certified tax advisors at **${firmInfo.name}** in Jalna specialize in tailored statutory optimization. You can consult us directly at **${firmInfo.phone}** or book a consultation below!`,
+      text: `That is an excellent finance query!\n\nUnder statutory ICAI and Income Tax Department standards, this requires reviewing your transaction nature, entity type (individual, partnership, or company), and applicable tax year.\n\nOur certified tax advisors at **${firmInfo.name}** in Jalna specialize in tailored statutory optimization. You can consult our partners directly: **Shivraj Abuj (+91 92846 93272)**, **Shrikant Mande (+91 96234 02074)**, or **Sandeep Korde (+91 751-7217836)**, or book a consultation below!`,
       chips: ["📅 Book a Consultation", "💰 New vs Old Tax Regime", "📋 Explore All Services", "📍 Office Location"]
     };
   };
@@ -446,7 +447,7 @@ export default function FinanceChatbot({ onOpenConsultation, onSelectService }) 
           {
             id: Date.now() + 1,
             sender: 'bot',
-            text: `🎉 **Consultation Request Confirmed!**\n\n• **Client**: ${finalBooking.name}\n• **Phone**: ${finalBooking.phone}\n• **Service**: ${finalBooking.service}\n\nOur advisory team at **${firmInfo.name}** in Jalna has received your request and will call you directly at **${finalBooking.phone}**.\n\nYou can also reach us immediately at **${firmInfo.phone}** or visit us in Jalna, Maharashtra.`,
+            text: `🎉 **Consultation Request Confirmed!**\n\n• **Client**: ${finalBooking.name}\n• **Phone**: ${finalBooking.phone}\n• **Service**: ${finalBooking.service}\n\nOur advisory team at **${firmInfo.name}** in Jalna has received your request and will call you directly at **${finalBooking.phone}**.\n\nYou can also reach our partners directly: **Shivraj Abuj (+91 92846 93272)**, **Shrikant Mande (+91 96234 02074)**, or **Sandeep Korde (+91 751-7217836)**.`,
             chips: ["Ask Another Question", "📋 Our Practice Areas", "💰 Tax Slabs"]
           }
         ]);
@@ -629,7 +630,7 @@ export default function FinanceChatbot({ onOpenConsultation, onSelectService }) 
             </form>
 
             <div className="flex items-center justify-between text-[9px] text-slate-400 mt-1.5 px-0.5">
-              <span>Desk: +91 96234 02074</span>
+              <span>Direct Partner Desk</span>
               <span>Jalna, Maharashtra</span>
             </div>
           </div>

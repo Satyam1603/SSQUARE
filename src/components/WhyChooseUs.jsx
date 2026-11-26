@@ -99,7 +99,7 @@ export default function WhyChooseUs({ onOpenConsultation }) {
           <div className="inline-flex flex-col sm:flex-row items-center gap-4 bg-navy-900 border border-navy-700/80 rounded-2xl p-4 sm:p-6 max-w-3xl mx-auto shadow-xl">
             <div className="text-left">
               <div className="text-sm font-bold text-white">Have a tax query or need assistance with your business return?</div>
-              <div className="text-xs text-slate-400 mt-0.5">Call our helpline directly: {firmInfo.phone} | {firmInfo.altPhone}</div>
+              <div className="text-xs text-slate-400 mt-0.5">Connect directly with our partners for expert advice and compliance support.</div>
             </div>
             <button
               onClick={onOpenConsultation}

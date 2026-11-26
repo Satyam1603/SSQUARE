@@ -52,15 +52,6 @@ export default function Navbar({ onOpenConsultation }) {
 
           <div className="flex items-center gap-5">
             <a 
-              href={`tel:${firmInfo.phone.replace(/\s+/g, '')}`} 
-              className="flex items-center gap-1.5 text-slate-200 hover:text-gold-400 transition-colors font-medium"
-              title="Call S SQUARE"
-            >
-              <Phone className="w-3.5 h-3.5 text-gold-400" />
-              <span>{firmInfo.phone}</span>
-            </a>
-            <span className="text-navy-700">|</span>
-            <a 
               href={`mailto:${firmInfo.email}`} 
               className="flex items-center gap-1.5 text-slate-200 hover:text-gold-400 transition-colors font-medium"
               title="Email S SQUARE"
@@ -166,13 +157,6 @@ export default function Navbar({ onOpenConsultation }) {
 
             {/* Mobile Contact Quick Links */}
             <div className="mt-4 pt-4 border-t border-navy-800/80 space-y-2">
-              <a 
-                href={`tel:${firmInfo.phone.replace(/\s+/g, '')}`} 
-                className="flex items-center gap-2 text-sm text-gold-400 py-1"
-              >
-                <Phone className="w-4 h-4" />
-                <span>{firmInfo.phone} | {firmInfo.altPhone}</span>
-              </a>
               <a 
                 href={`mailto:${firmInfo.email}`} 
                 className="flex items-center gap-2 text-sm text-slate-300 py-1"

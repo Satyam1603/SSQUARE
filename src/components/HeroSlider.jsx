@@ -148,9 +148,8 @@ export default function HeroSlider({ onOpenConsultation }) {
               {/* Direct Quick Contact at Card Bottom */}
               <div className="pt-4 border-t border-navy-800 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-400 flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-gold-400" />
-                    {firmInfo.phone}
+                  <span className="text-gold-400 font-semibold tracking-wider uppercase text-[10px]">
+                    {firmInfo.motto}
                   </span>
                   <span className="text-slate-400 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-gold-400" />

@@ -137,7 +137,7 @@ export default function PosterViewSection({ onOpenConsultation }) {
                   S SQUARE TAX PROFESSIONALS
                 </span>
                 <p className="text-[11px] text-slate-400">
-                  {firmInfo.phone} • {firmInfo.address.city}, {firmInfo.address.state}
+                  {firmInfo.email} • {firmInfo.address.city}, {firmInfo.address.state}
                 </p>
                 <button
                   onClick={onOpenConsultation}

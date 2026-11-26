@@ -2,7 +2,6 @@
 
 > **"YOUR FINANCIAL FUTURE, SECURED."**  
 > **"DREAM • PLAN • GROW"**  
-> **Site by SATYAM BUGDANE**
 
 A modern, highly professional responsive website for **S SQUARE (Tax Professionals)** located in **Jalna, Maharashtra**, built using **React 18**, **Vite**, and **Tailwind CSS**.
 
@@ -17,9 +16,8 @@ A modern, highly professional responsive website for **S SQUARE (Tax Professiona
 - **Email**: `ssquaretaxpro@gmail.com`
 - **Location**: Jalna, Maharashtra
 - **Instagram**: `@ssquaretaxpro`
-- **Official Brand Logo**: Added from `Details/logo.jpeg`
-- **Official Promotional Poster**: Added from `Details/image1.jpeg`
-- **Developer Credit**: `Site by SATYAM BUGDANE` (Displayed in Footer & Meta)
+- **Official Brand Logo**: `/logo.jpeg`
+- **Official Promotional Poster**: `/image1.jpeg`
 
 ---
 

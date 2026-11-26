@@ -6,8 +6,6 @@ export const firmInfo = {
   subTagline: "Trusted partners in Audit, Direct Tax, GST, Accounting & Corporate Compliance",
   icaiNumber: "Certified Tax Professionals & Advisors",
   founded: "Established Excellence",
-  phone: "+91 96234 02074",
-  altPhone: "+91 92846 93272",
   email: "ssquaretaxpro@gmail.com",
   consultationEmail: "ssquaretaxpro@gmail.com",
   instagram: "@ssquaretaxpro",
@@ -21,13 +19,47 @@ export const firmInfo = {
     pincode: "431203",
     country: "India"
   },
-  developer: {
-    name: "SATYAM BUGDANE",
-    credit: "Site by SATYAM BUGDANE"
-  },
   logo: "/logo.jpeg",
-  poster: "/image1.jpeg"
+  poster: "/image1.jpeg",
+  owners: [
+    { name: "Shivraj Abuj", phone: "+91 92846 93272", cleanPhone: "+919284693272", role: "Founder & Partner" },
+    { name: "Shrikant Mande", phone: "+91 96234 02074", cleanPhone: "+919623402074", role: "Partner" },
+    { name: "Sandeep Korde", phone: "+91 751-7217836", cleanPhone: "+917517217836", role: "Partner" }
+  ]
 };
+
+export const firmLeadership = [
+  {
+    name: "Shivraj Abuj",
+    phone: "+91 92846 93272",
+    cleanPhone: "+919284693272",
+    role: "Founder & Partner",
+    designation: "Tax Consultant & Financial Strategist",
+    initials: "SA",
+    specialization: "Income Tax, Statutory Compliance & Client Advisory",
+    color: "from-blue-600 to-navy-950"
+  },
+  {
+    name: "Shrikant Mande",
+    phone: "+91 96234 02074",
+    cleanPhone: "+919623402074",
+    role: "Partner",
+    designation: "Tax Professional & Compliance Advisor",
+    initials: "SM",
+    specialization: "GST Optimization, Notice Management & Business Structuring",
+    color: "from-amber-600 to-navy-950"
+  },
+  {
+    name: "Sandeep Korde",
+    phone: "+91 751-7217836",
+    cleanPhone: "+917517217836",
+    role: "Partner",
+    designation: "Audit & Financial Consultant",
+    initials: "SK",
+    specialization: "Accounting Systems, CMA Project Reports & Financial Planning",
+    color: "from-emerald-600 to-navy-950"
+  }
+];
 
 export const heroSlides = [
   {
@@ -196,7 +228,7 @@ export const posterHighlights = {
   title: "OUR COMPREHENSIVE SERVICES",
   tagline: "YOUR FINANCIAL FUTURE, SECURED.",
   firm: "S SQUARE TAX PROFESSIONALS",
-  phone: "+91 96234 02074 | +91 92846 93272",
+  partners: "Shivraj Abuj (+91 92846 93272) • Shrikant Mande (+91 96234 02074) • Sandeep Korde (+91 751-7217836)",
   email: "ssquaretaxpro@gmail.com",
   location: "Jalna, Maharashtra",
   instagram: "@ssquaretaxpro",
@@ -342,7 +374,7 @@ export const faqs = [
   },
   {
     q: "How can I get in touch for immediate consultation?",
-    a: "You can call us directly at +91 96234 02074 or +91 92846 93272, message us on WhatsApp, or email ssquaretaxpro@gmail.com."
+    a: "You can reach our partners directly: Shivraj Abuj (+91 92846 93272), Shrikant Mande (+91 96234 02074), or Sandeep Korde (+91 751-7217836), or email ssquaretaxpro@gmail.com."
   }
 ];
 

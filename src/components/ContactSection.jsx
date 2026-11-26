@@ -11,7 +11,7 @@ import {
   Instagram,
   ArrowRight
 } from 'lucide-react';
-import { firmInfo } from '../data/firmData';
+import { firmInfo, firmLeadership } from '../data/firmData';
 
 export default function ContactSection({ prefilledService }) {
   const [formData, setFormData] = useState({
@@ -64,12 +64,11 @@ export default function ContactSection({ prefilledService }) {
     setSubmitted(true);
   };
 
-  const handleWhatsApp = () => {
-    const cleanPhone = firmInfo.phone.replace(/[^0-9]/g, '');
+  const handleWhatsApp = (targetPhone = '919284693272') => {
     const text = encodeURIComponent(
       `Hello S SQUARE Team, I would like to consult on ${formData.service || 'Tax & Accounting services'}.`
     );
-    window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank');
+    window.open(`https://wa.me/${targetPhone}?text=${text}`, '_blank');
   };
 
   return (
@@ -103,49 +102,58 @@ export default function ContactSection({ prefilledService }) {
           {/* Left Column: Direct Phone, WhatsApp & Email (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             
-            {/* Primary Mobile Numbers Card */}
+            {/* Partner Direct Contact Lines */}
             <div className="bg-navy-950 rounded-2xl p-6 sm:p-7 border border-navy-800 shadow-xl relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-24 h-24 bg-gold-500/10 rounded-full blur-xl pointer-events-none" />
               
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400">
-                  <Phone className="w-6 h-6" />
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-10 h-10 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400">
+                  <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-xs font-bold text-gold-400 uppercase tracking-wider block">
-                    Direct Helpline Numbers
+                    Firm Owners & Partners
                   </span>
-                  <div className="text-xl sm:text-2xl font-bold font-mono text-white flex flex-col">
-                    <a href={`tel:${firmInfo.phone.replace(/\s+/g, '')}`} className="hover:text-gold-400 transition-colors">
-                      {firmInfo.phone}
-                    </a>
-                    <a href={`tel:${firmInfo.altPhone.replace(/\s+/g, '')}`} className="text-base sm:text-lg text-slate-300 hover:text-gold-400 transition-colors">
-                      {firmInfo.altPhone}
-                    </a>
-                  </div>
+                  <span className="text-xs text-slate-400">
+                    Direct contact lines for tax & compliance advisory
+                  </span>
                 </div>
               </div>
 
-              <p className="text-xs text-slate-400 mb-5">
-                Speak directly with S SQUARE professionals during working hours.
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href={`tel:${firmInfo.phone.replace(/\s+/g, '')}`}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-navy-950 font-bold text-xs shadow-md transition-all"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>Call Primary</span>
-                </a>
-
-                <button
-                  onClick={handleWhatsApp}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>WhatsApp Chat</span>
-                </button>
+              <div className="space-y-3">
+                {firmLeadership.map((partner, idx) => (
+                  <div key={idx} className="p-3.5 rounded-xl bg-navy-900/90 border border-navy-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:border-gold-500/40 transition-colors">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-bold text-white">{partner.name}</span>
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 font-semibold uppercase tracking-wider">
+                          {partner.role}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-slate-400 mt-0.5">{partner.specialization}</div>
+                    </div>
+                    
+                    <div className="flex items-center gap-2 shrink-0">
+                      <a
+                        href={`tel:${partner.cleanPhone}`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-950 hover:bg-gold-500 hover:text-navy-950 text-gold-400 font-mono text-xs font-bold border border-gold-500/30 transition-all shadow-sm"
+                        title={`Call ${partner.name}`}
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>{partner.phone}</span>
+                      </a>
+                      <a
+                        href={`https://wa.me/${partner.cleanPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${partner.name}, I would like to consult on tax and financial services.`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 transition-all"
+                        title={`WhatsApp ${partner.name}`}
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -277,7 +285,7 @@ export default function ContactSection({ prefilledService }) {
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="e.g. +91 96234 00000"
+                      placeholder="e.g. +91 98000 00000"
                       className="w-full px-4 py-3 bg-navy-900/90 border border-navy-700 rounded-xl text-white placeholder-slate-500 text-sm focus:border-gold-400 focus:ring-1 focus:ring-gold-400 focus:outline-none"
                     />
                   </div>

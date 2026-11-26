@@ -135,7 +135,7 @@ export default function ServicesSection({ onSelectServiceForConsultation }) {
               Need assistance with ITR filing, GST Notice or Bank Project Report?
             </h3>
             <p className="text-sm text-slate-300 max-w-2xl">
-              Call our team at <span className="text-gold-400 font-mono font-bold">{firmInfo.phone}</span> or <span className="text-gold-400 font-mono font-bold">{firmInfo.altPhone}</span> for prompt, confidential guidance.
+              Connect directly with our partners for prompt, confidential guidance on all tax, compliance, and audit requirements.
             </p>
           </div>
           <button

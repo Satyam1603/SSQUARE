@@ -131,7 +131,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+91 96234 00000"
+                    placeholder="+91 98000 00000"
                     className="w-full pl-9 pr-3 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"
                   />
                 </div>

@@ -8,9 +8,10 @@ import {
   Clock, 
   ShieldCheck, 
   FileCheck2,
-  Sparkles
+  Sparkles,
+  Phone
 } from 'lucide-react';
-import { firmInfo, whyChooseUsPillars } from '../data/firmData';
+import { firmInfo, whyChooseUsPillars, firmLeadership } from '../data/firmData';
 
 export default function AboutSection() {
   return (
@@ -111,7 +112,7 @@ export default function AboutSection() {
               <div className="mt-6 p-4 rounded-xl bg-navy-950 text-white flex items-center justify-between">
                 <div>
                   <div className="text-xs text-gold-400 font-semibold uppercase tracking-wider">{firmInfo.name} {firmInfo.titleSuffix}</div>
-                  <div className="text-sm font-bold">{firmInfo.phone} | {firmInfo.email}</div>
+                  <div className="text-sm font-bold">{firmInfo.email}</div>
                 </div>
                 <span className="text-xs px-2.5 py-1 rounded bg-gold-500/20 text-gold-300 font-mono font-semibold">
                   {firmInfo.address.city}
@@ -120,6 +121,77 @@ export default function AboutSection() {
             </div>
           </div>
 
+        </div>
+
+        {/* Leadership & Owners Section */}
+        <div className="mt-20 pt-16 border-t border-slate-200">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-navy-100 border border-navy-200 text-navy-900 text-xs font-bold uppercase tracking-wider mb-2">
+              <Users className="w-3.5 h-3.5 text-navy-800" />
+              <span>Firm Leadership</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-heading font-bold text-navy-950">
+              Meet the Owners & Partners
+            </h3>
+            <p className="text-slate-600 text-sm mt-2">
+              Driven by experience, statutory proficiency, and client commitment to guide your financial growth.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+            {firmLeadership.map((leader, idx) => (
+              <div 
+                key={idx} 
+                className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 relative group overflow-hidden flex flex-col justify-between"
+              >
+                {/* Accent top gradient bar */}
+                <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${leader.color}`} />
+
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-950 text-gold-400 font-heading font-bold text-xl flex items-center justify-center shadow-inner border border-gold-500/30">
+                      {leader.initials}
+                    </div>
+                    <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-gold-100 text-gold-800 border border-gold-300 uppercase tracking-wider">
+                      {leader.role}
+                    </span>
+                  </div>
+
+                  <div className="mb-3">
+                    <h4 className="text-xl font-bold text-navy-950 group-hover:text-gold-600 transition-colors">
+                      {leader.name}
+                    </h4>
+                    <div className="mt-1 flex items-center gap-1.5">
+                      <a 
+                        href={`tel:${leader.cleanPhone}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-navy-950 bg-gold-100 hover:bg-gold-200 border border-gold-300 px-2.5 py-1 rounded-lg transition-colors shadow-xs"
+                        title={`Call ${leader.name}`}
+                      >
+                        <Phone className="w-3 h-3 text-gold-700 flex-shrink-0" />
+                        <span>{leader.phone}</span>
+                      </a>
+                    </div>
+                  </div>
+                  <p className="text-xs font-semibold text-slate-500 mb-3">
+                    {leader.designation}
+                  </p>
+
+                  <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-3 border border-slate-100">
+                    <strong className="text-navy-900 block mb-1">Key Focus:</strong>
+                    {leader.specialization}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <span className="inline-flex items-center gap-1 font-medium text-navy-900">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    Verified Partner
+                  </span>
+                  <span className="text-gold-600 font-semibold">{firmInfo.name}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
       </div>
