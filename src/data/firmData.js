@@ -19,8 +19,8 @@ export const firmInfo = {
     pincode: "431203",
     country: "India"
   },
-  logo: "/logo.jpeg",
-  poster: "/image1.jpeg",
+  logo: "./logo.jpeg",
+  poster: "./image1.jpeg",
   owners: [
     { name: "Shivraj Abuj", phone: "+91 92846 93272", cleanPhone: "+919284693272", role: "Founder & Partner" },
     { name: "Shrikant Mande", phone: "+91 96234 02074", cleanPhone: "+919623402074", role: "Partner" },
