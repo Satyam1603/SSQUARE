@@ -111,7 +111,7 @@ export default function App() {
         initialService={selectedService}
       />
 
-      {/* S SQUARE AI Finance & Services Chatbot (Bottom Right Corner) */}
+      {/* S SQUARE AI Finance & Services Chatbot (Bottom Left Corner, above Rate S SQUARE) */}
       <FinanceChatbot 
         onOpenConsultation={handleOpenConsultation}
         onSelectService={handleSelectServiceForConsultation}
