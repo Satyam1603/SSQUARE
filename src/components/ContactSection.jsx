@@ -64,7 +64,7 @@ export default function ContactSection({ prefilledService }) {
     setSubmitted(true);
   };
 
-  const handleWhatsApp = (targetPhone = '919284693272') => {
+  const handleWhatsApp = (targetPhone = '919284693273') => {
     const text = encodeURIComponent(
       `Hello S SQUARE Team, I would like to consult on ${formData.service || 'Tax & Accounting services'}.`
     );
