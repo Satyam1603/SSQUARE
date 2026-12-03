@@ -48,7 +48,7 @@ export function buildMailtoUrl(toEmail, subject, body) {
  * to recipientEmail without opening a mail app or leaving the page.
  */
 export async function submitFormToEmail(recipientEmail, subject, fields) {
-  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
+  const response = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
