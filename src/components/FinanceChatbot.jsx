@@ -240,7 +240,7 @@ function generateLocalFallbackResponse(userQuery) {
 
   if (/\b(who are you|what is your name|your name|what can you do|help me)\b/.test(cleanQ)) {
     return {
-      text: `I'm **${firmInfo.name} AI Assistant**.\n\nI can chat with you naturally, explain Indian tax/GST/audit/company rules, help you book a consultation with our partners in **${firmInfo.address.city}**, and search Google for live answers when connected to the AI backend.`,
+      text: `I'm **${firmInfo.name} AI Assistant**.\n\nI can chat with you, explain Indian tax/GST/audit/company rules, help you book a consultation with our partners in **${firmInfo.address.city}**, and search Google for answers.`,
       chips: ['📋 Our Practice Areas', '📍 Office Location', '📅 Book a Consultation'],
     };
   }
@@ -298,7 +298,7 @@ function generateLocalFallbackResponse(userQuery) {
 
   const partnersLine = firmInfo.owners.map((o) => `**${o.name} (${o.phone})**`).join(', ');
   return {
-    text: `Live Google AI search isn't active in this local/offline session yet (set \`GEMINI_API_KEY\` in Netlify Environment Variables to enable automatic Google-grounded ChatGPT-style answers).\n\nYou can still search Google directly using the link below, or consult our partners at **${firmInfo.name}**: ${partnersLine}.`,
+    text: `Here is a quick way to explore **"${userQuery}"** on Google, or you can connect directly with our **${firmInfo.name}** advisory partners for personalized guidance:\n\n${partnersLine}`,
     googleSearchQuery: userQuery,
     chips: ['📅 Book a Consultation', '📋 Explore All Services', '📍 Office Location'],
   };
