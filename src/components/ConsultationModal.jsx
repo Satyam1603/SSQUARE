@@ -9,7 +9,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { firmInfo } from '../data/firmData';
-import { submitNetlifyForm } from '../utils/netlifyForm';
+import { submitFormToEmail } from '../utils/emailForm';
 
 export default function ConsultationModal({ isOpen, onClose, initialService }) {
   const defaultService = initialService || 'Direct Tax & ITR Filing (Individual, Firm, Company)';
@@ -42,7 +42,19 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
     setSubmitError('');
 
     try {
-      await submitNetlifyForm('consultation', formData);
+      await submitFormToEmail(
+        firmInfo.consultationEmail,
+        `Consultation Booking: ${formData.service} - ${formData.name}`,
+        {
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          service: formData.service,
+          preferredDate: formData.preferredDate || 'Earliest Available',
+          preferredTime: formData.preferredTime,
+          notes: formData.notes || 'N/A',
+        }
+      );
       setSubmittedPhone(formData.phone);
       setBooked(true);
       setFormData({
@@ -54,8 +66,12 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
         preferredTime: 'Morning (10:00 AM - 1:00 PM)',
         notes: ''
       });
-    } catch {
-      setSubmitError(`Could not submit online right now. Please email ${firmInfo.consultationEmail}.`);
+    } catch (err) {
+      setSubmitError(
+        err?.message && /activat/i.test(err.message)
+          ? `One-time email activation pending for ${firmInfo.consultationEmail}. Please click the FormSubmit confirmation link in that inbox.`
+          : `Could not submit online right now (${err?.message || 'network error'}). Please email ${firmInfo.consultationEmail}.`
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -109,20 +125,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
             </button>
           </div>
         ) : (
-          <form
-            name="consultation"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
-            onSubmit={handleSubmit}
-            className="space-y-4"
-          >
-            <input type="hidden" name="form-name" value="consultation" />
-            <p className="hidden">
-              <label>
-                Don&apos;t fill this out: <input name="bot-field" />
-              </label>
-            </p>
+          <form onSubmit={handleSubmit} className="space-y-4">
             {submitError && (
               <div className="p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-red-200 text-xs">
                 {submitError}

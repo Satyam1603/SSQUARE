@@ -12,7 +12,12 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { firmInfo, firmLeadership } from '../data/firmData';
-import { submitNetlifyForm } from '../utils/netlifyForm';
+import {
+  buildInquiryDraft,
+  buildGmailComposeUrl,
+  buildMailtoUrl,
+  submitFormToEmail,
+} from '../utils/emailForm';
 
 export default function ContactSection({ prefilledService }) {
   const [formData, setFormData] = useState({
@@ -52,7 +57,17 @@ export default function ContactSection({ prefilledService }) {
     setSubmitted(false);
 
     try {
-      await submitNetlifyForm('contact', formData);
+      await submitFormToEmail(
+        firmInfo.email,
+        `New Website Inquiry: ${formData.service} - ${formData.name}`,
+        {
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email,
+          service: formData.service,
+          message: formData.message,
+        }
+      );
       setSubmitted(true);
       setFormData({
         name: '',
@@ -61,12 +76,20 @@ export default function ContactSection({ prefilledService }) {
         service: prefilledService || 'Direct Tax & ITR Filing (Individual, Firm, Company)',
         message: ''
       });
-    } catch {
-      setSubmitError(`Could not send online right now. Please WhatsApp us or email ${firmInfo.email}.`);
+    } catch (err) {
+      setSubmitError(
+        err?.message && /activat/i.test(err.message)
+          ? `One-time email activation pending for ${firmInfo.email}. Please check ${firmInfo.email} inbox and click the FormSubmit confirmation link.`
+          : `Could not send online right now (${err?.message || 'network error'}). Please WhatsApp us or email ${firmInfo.email}.`
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  const draft = buildInquiryDraft(firmInfo.name, formData);
+  const gmailDraftUrl = buildGmailComposeUrl(firmInfo.email, draft.subject, draft.body);
+  const mailtoDraftUrl = buildMailtoUrl(firmInfo.email, draft.subject, draft.body);
 
   const handleWhatsApp = (targetPhone = '919284693272') => {
     const text = encodeURIComponent(
@@ -172,8 +195,9 @@ export default function ContactSection({ prefilledService }) {
                     Official Email
                   </span>
                   <a 
-                    href={`mailto:${firmInfo.email}`}
+                    href={mailtoDraftUrl}
                     className="text-sm sm:text-base font-bold font-mono text-white hover:text-gold-400 truncate block"
+                    title="Open default mail app with draft template"
                   >
                     {firmInfo.email}
                   </a>
@@ -182,11 +206,14 @@ export default function ContactSection({ prefilledService }) {
 
               <div className="flex gap-3">
                 <a
-                  href={`mailto:${firmInfo.email}`}
+                  href={gmailDraftUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-xs border border-navy-700 transition-all"
+                  title="Open Gmail with a pre-filled draft template"
                 >
                   <Mail className="w-3.5 h-3.5 text-gold-400" />
-                  <span>Send Email</span>
+                  <span>Send Email (Draft)</span>
                 </a>
 
                 <button
@@ -268,20 +295,7 @@ export default function ContactSection({ prefilledService }) {
                 </div>
               )}
 
-              <form
-                name="contact"
-                method="POST"
-                data-netlify="true"
-                netlify-honeypot="bot-field"
-                onSubmit={handleSubmit}
-                className="space-y-5"
-              >
-                <input type="hidden" name="form-name" value="contact" />
-                <p className="hidden">
-                  <label>
-                    Don&apos;t fill this out: <input name="bot-field" />
-                  </label>
-                </p>
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-xs font-semibold text-slate-300 block mb-1.5">
