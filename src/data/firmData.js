@@ -1,5 +1,5 @@
 export const firmInfo = {
-  name: "S SQUARE",
+  name: "P SQUARE",
   titleSuffix: "TAX PROFESSIONALS",
   motto: "DREAM • PLAN • GROW",
   tagline: "YOUR FINANCIAL FUTURE, SECURED.",
