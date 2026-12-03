@@ -9,19 +9,24 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { firmInfo } from '../data/firmData';
+import { submitNetlifyForm } from '../utils/netlifyForm';
 
 export default function ConsultationModal({ isOpen, onClose, initialService }) {
+  const defaultService = initialService || 'Direct Tax & ITR Filing (Individual, Firm, Company)';
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    service: initialService || 'Individual ITR Filing & Tax Planning',
+    service: defaultService,
     preferredDate: '',
     preferredTime: 'Morning (10:00 AM - 1:00 PM)',
     notes: ''
   });
 
   const [booked, setBooked] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [submittedPhone, setSubmittedPhone] = useState('');
 
   React.useEffect(() => {
     if (initialService) {
@@ -31,26 +36,29 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const subject = encodeURIComponent(`Consultation Booking: ${formData.service} - ${formData.name}`);
-    const body = encodeURIComponent(
-      `Dear S SQUARE Advisory Desk,\n\n` +
-      `I would like to request an appointment for a consultation:\n\n` +
-      `- Client Name: ${formData.name}\n` +
-      `- Mobile Number: ${formData.phone}\n` +
-      `- Email: ${formData.email}\n` +
-      `- Area of Consultation: ${formData.service}\n` +
-      `- Preferred Date: ${formData.preferredDate || 'Earliest Available'}\n` +
-      `- Preferred Time Window: ${formData.preferredTime}\n` +
-      `- Notes / Brief: ${formData.notes || 'N/A'}\n\n` +
-      `Please confirm my meeting slot.\n\n` +
-      `Best regards,\n${formData.name}`
-    );
+    setIsSubmitting(true);
+    setSubmitError('');
 
-    window.location.href = `mailto:${firmInfo.consultationEmail}?subject=${subject}&body=${body}`;
-    setBooked(true);
+    try {
+      await submitNetlifyForm('consultation', formData);
+      setSubmittedPhone(formData.phone);
+      setBooked(true);
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        service: defaultService,
+        preferredDate: '',
+        preferredTime: 'Morning (10:00 AM - 1:00 PM)',
+        notes: ''
+      });
+    } catch {
+      setSubmitError(`Could not submit online right now. Please email ${firmInfo.consultationEmail}.`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -86,9 +94,9 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle className="w-8 h-8" />
             </div>
-            <h4 className="text-xl font-bold text-white">Booking Request Initiated!</h4>
+            <h4 className="text-xl font-bold text-white">Consultation Request Sent!</h4>
             <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
-              Your inquiry has been drafted to <span className="text-gold-400 font-mono">{firmInfo.consultationEmail}</span>. Our desk will contact you at <span className="text-white font-mono">{formData.phone}</span>.
+              Your appointment request has been submitted directly to <span className="text-gold-400 font-semibold">{firmInfo.name}</span>. Our desk will contact you at <span className="text-white font-mono">{submittedPhone}</span>.
             </p>
             <button
               onClick={() => {
@@ -101,7 +109,25 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form
+            name="consultation"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            onSubmit={handleSubmit}
+            className="space-y-4"
+          >
+            <input type="hidden" name="form-name" value="consultation" />
+            <p className="hidden">
+              <label>
+                Don&apos;t fill this out: <input name="bot-field" />
+              </label>
+            </p>
+            {submitError && (
+              <div className="p-3 rounded-xl bg-red-950/80 border border-red-500/50 text-red-200 text-xs">
+                {submitError}
+              </div>
+            )}
             <div>
               <label className="text-xs font-semibold text-slate-300 block mb-1">
                 Full Name *
@@ -110,6 +136,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                 <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
+                  name="name"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -128,6 +155,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                   <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="tel"
+                    name="phone"
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -145,6 +173,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                   <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
+                    name="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -160,6 +189,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                 Consultation Service
               </label>
               <select
+                name="service"
                 value={formData.service}
                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                 className="w-full px-3 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white focus:border-gold-400 focus:outline-none"
@@ -181,6 +211,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                 </label>
                 <input
                   type="date"
+                  name="preferredDate"
                   value={formData.preferredDate}
                   onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
                   className="w-full px-3 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white focus:border-gold-400 focus:outline-none"
@@ -192,6 +223,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                   Preferred Time Slot
                 </label>
                 <select
+                  name="preferredTime"
                   value={formData.preferredTime}
                   onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
                   className="w-full px-3 py-2.5 bg-navy-950 border border-navy-700 rounded-xl text-sm text-white focus:border-gold-400 focus:outline-none"
@@ -208,6 +240,7 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
                 Brief Notes / Specific Challenge (Optional)
               </label>
               <textarea
+                name="notes"
                 rows="2"
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
@@ -219,9 +252,10 @@ export default function ConsultationModal({ isOpen, onClose, initialService }) {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-navy-950 font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
+                disabled={isSubmitting}
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 disabled:opacity-60 disabled:cursor-not-allowed text-navy-950 font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
               >
-                <span>Confirm & Send Booking Email</span>
+                <span>{isSubmitting ? 'Submitting Request...' : 'Confirm & Submit Booking'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

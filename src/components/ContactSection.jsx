@@ -12,18 +12,21 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { firmInfo, firmLeadership } from '../data/firmData';
+import { submitNetlifyForm } from '../utils/netlifyForm';
 
 export default function ContactSection({ prefilledService }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
-    service: prefilledService || 'Individual ITR Filing',
+    service: prefilledService || 'Direct Tax & ITR Filing (Individual, Firm, Company)',
     message: ''
   });
 
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   React.useEffect(() => {
     if (prefilledService) {
@@ -42,26 +45,27 @@ export default function ContactSection({ prefilledService }) {
     setTimeout(() => setCopied(false), 3000);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const subject = encodeURIComponent(`Inquiry for ${formData.service} - ${formData.name}`);
-    const body = encodeURIComponent(
-      `Dear S SQUARE Team,\n\n` +
-      `I would like to inquire about: ${formData.service}\n\n` +
-      `Client Details:\n` +
-      `- Full Name: ${formData.name}\n` +
-      `- Mobile Number: ${formData.phone}\n` +
-      `- Email Address: ${formData.email}\n\n` +
-      `Specific Requirement / Query:\n${formData.message}\n\n` +
-      `Looking forward to hearing from S SQUARE.\n\n` +
-      `Best regards,\n${formData.name}`
-    );
+    setIsSubmitting(true);
+    setSubmitError('');
+    setSubmitted(false);
 
-    const mailtoUrl = `mailto:${firmInfo.email}?subject=${subject}&body=${body}`;
-    window.location.href = mailtoUrl;
-
-    setSubmitted(true);
+    try {
+      await submitNetlifyForm('contact', formData);
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        service: prefilledService || 'Direct Tax & ITR Filing (Individual, Firm, Company)',
+        message: ''
+      });
+    } catch {
+      setSubmitError(`Could not send online right now. Please WhatsApp us or email ${firmInfo.email}.`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleWhatsApp = (targetPhone = '919284693272') => {
@@ -252,13 +256,32 @@ export default function ContactSection({ prefilledService }) {
                 <div className="mb-6 p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 flex items-start gap-3">
                   <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
                   <div className="text-xs">
-                    <strong className="text-white text-sm block">Email Client Triggered!</strong>
-                    Your inquiry has been drafted to <span className="font-mono text-emerald-300">{firmInfo.email}</span>. You can also chat directly on WhatsApp using the button on the left.
+                    <strong className="text-white text-sm block">Inquiry Submitted Successfully!</strong>
+                    Thank you for contacting {firmInfo.name}. Our advisory team has received your message and will reach out shortly.
                   </div>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              {submitError && (
+                <div className="mb-6 p-4 rounded-xl bg-red-950/80 border border-red-500/50 text-red-200 text-xs">
+                  {submitError}
+                </div>
+              )}
+
+              <form
+                name="contact"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                onSubmit={handleSubmit}
+                className="space-y-5"
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <p className="hidden">
+                  <label>
+                    Don&apos;t fill this out: <input name="bot-field" />
+                  </label>
+                </p>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-xs font-semibold text-slate-300 block mb-1.5">
@@ -346,10 +369,11 @@ export default function ContactSection({ prefilledService }) {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-gold-500 via-amber-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/20 hover:shadow-gold-500/30 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
+                    disabled={isSubmitting}
+                    className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-gold-500 via-amber-500 to-amber-600 hover:from-gold-400 hover:to-amber-500 disabled:opacity-60 disabled:cursor-not-allowed text-navy-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/20 hover:shadow-gold-500/30 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
                   >
-                    <Mail className="w-4 h-4" />
-                    <span>Send Email Inquiry to S SQUARE</span>
+                    <Send className="w-4 h-4" />
+                    <span>{isSubmitting ? 'Submitting Inquiry...' : `Submit Inquiry to ${firmInfo.name}`}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
